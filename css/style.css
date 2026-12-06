@@ -1,0 +1,188 @@
+:root {
+  --ink: #2e2418;
+  --paper: #efe3c6;
+  --paper-dark: #dcc497;
+  --rust: #6a2f1c;
+  --serif: Georgia, "Times New Roman", "Noto Serif CJK JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+html, body { height: 100%; margin: 0; background: #2a1a0f; }
+/* wooden table under the map (one large non-repeating image: css/wood.jpg, made by tools/make_wood.py) */
+#map {
+  position: absolute; inset: 0; --k: 1;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(20, 10, 4, 0) 30%, rgba(20, 10, 4, .6) 100%),
+    url(wood.jpg) center / cover no-repeat,
+    #2a1a0f;
+}
+.leaflet-container { font-family: var(--serif); }
+
+/* ---------- district colouring layer ---------- */
+.district-layer { pointer-events: none; }
+#map .district {
+  fill: transparent; fill-opacity: .48;
+  stroke: transparent; stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linejoin: round;
+  pointer-events: visibleFill;          /* hover works for everyone; clicks still reach the map */
+  transition: fill-opacity .15s, stroke .15s;
+}
+/* hover: uncoloured districts get a light wash, coloured ones get stronger; both get an ink outline */
+#map .district:hover { fill: #fff3d0; fill-opacity: .32; stroke: rgba(46, 36, 24, .85); }
+#map .district[style*="fill"]:hover { fill-opacity: .72; }
+#map.mode-color .district { cursor: crosshair; }
+#map.mode-color .district:hover { stroke: var(--ink); stroke-width: 2.5px; }
+/* touch screens: no sticky highlight after a tap */
+@media (hover: none) {
+  #map .district:hover { fill-opacity: .48; stroke: transparent; }
+  #map .district:not([style*="fill"]):hover { fill: transparent; }
+}
+
+/* ---------- printed names layer: fades out when zoomed in ---------- */
+.label-layer { pointer-events: none; transition: opacity .35s; }
+.zoomed-in .label-layer { opacity: 0; }
+
+/* ---------- pins drawn with the asset pack ---------- */
+.pin { background: none; border: 0; }
+.pin-art {
+  position: absolute;
+  left:   calc(var(--x) * var(--k) * 1px);
+  top:    calc(var(--y) * var(--k) * 1px);
+  width:  calc(var(--w) * var(--k) * 1px);
+  height: calc(var(--h) * var(--k) * 1px);
+  filter: drop-shadow(0 0 1.5px rgba(239, 227, 198, .9));
+}
+.pin-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.pin-label {
+  position: absolute;
+  left: 0;
+  top: calc(var(--b) * var(--k) * 1px + 1px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: #2a1a0e;
+  text-shadow: 0 0 2px #f1e2bd, 0 0 3px #f1e2bd, 0 0 5px #f1e2bd;
+  pointer-events: auto;
+}
+.pin-text .pin-label { top: 0; transform: translate(-50%, -50%); font-size: 14px; font-style: italic; }
+.hide-labels .pin:not(.pin-text) .pin-label { display: none; }
+.pin:hover .pin-art { filter: drop-shadow(0 0 2px #fff6dc) drop-shadow(0 0 4px rgba(106, 47, 28, .6)); }
+.leaflet-marker-dragging .pin-art, .admin .pin { cursor: move; }
+
+/* ---------- popups ---------- */
+.parchment-popup .leaflet-popup-content-wrapper {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--rust);
+  border-radius: 3px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .45);
+}
+.parchment-popup .leaflet-popup-tip { background: var(--paper); border: 2px solid var(--rust); }
+.parchment-popup .leaflet-popup-content { margin: 12px 16px; font-family: var(--serif); min-width: 150px; }
+.popup-title { font-size: 17px; font-weight: 700; margin: 0 0 2px; }
+.popup-type { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--rust); margin-bottom: 6px; }
+.popup-text { font-size: 14px; line-height: 1.45; max-height: 40vh; overflow: auto; }
+.popup-admin { margin-top: 10px; padding-top: 8px; border-top: 1px solid #c4ab7f; display: flex; gap: 6px; }
+
+/* ---------- controls & panels ---------- */
+.leaflet-bar a, .map-btn {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-color: #c4ab7f !important;
+  font-family: var(--serif);
+}
+.leaflet-bar { border: 2px solid var(--rust) !important; box-shadow: 0 2px 8px rgba(0, 0, 0, .4) !important; }
+.map-btn { display: block; width: 30px; height: 30px; line-height: 30px; text-align: center; font-size: 15px; text-decoration: none; cursor: pointer; }
+.map-btn.off { opacity: .55; }
+
+.panel {
+  position: absolute; top: 12px; left: 12px; z-index: 1000;
+  width: 236px; padding: 10px 12px;
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--rust); border-radius: 3px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .5);
+  font: 13px/1.35 var(--serif);
+}
+.panel-title { font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 12px; color: var(--rust); margin-bottom: 6px; }
+.panel-note { font-size: 11.5px; color: #5a4630; margin: 8px 0 0; }
+.btn-row { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; align-items: center; }
+button {
+  font: 13px var(--serif); color: var(--ink);
+  background: #f7eed8; border: 1px solid #a88a5e; border-radius: 3px;
+  padding: 5px 9px; cursor: pointer;
+}
+button:hover { background: #fff7e3; }
+button.active { background: var(--rust); color: #f7eed8; border-color: var(--rust); }
+button.primary { background: var(--rust); color: #f7eed8; border-color: var(--rust); }
+button.danger { color: #8f2a16; border-color: #8f2a16; }
+.panel .btn-row button { flex: 1; }
+#swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 6px 0; }
+.swatch { height: 24px; padding: 0; border: 2px solid #f7eed8; outline: 1px solid #a88a5e; }
+.swatch.active { outline: 2px solid var(--ink); }
+#colorPicker { width: 44px; height: 30px; padding: 0 2px; border: 1px solid #a88a5e; background: #f7eed8; }
+
+#hint, #toast {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 1000;
+  background: rgba(46, 36, 24, .92); color: #f7eed8;
+  padding: 7px 14px; border-radius: 3px; font: 14px var(--serif);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .4); pointer-events: none;
+}
+#hint { top: 12px; }
+#toast { bottom: 20px; }
+
+/* ---------- save status ---------- */
+.save-status { font-size: 12px; color: #5a4630; margin: -2px 0 4px; min-height: 16px; }
+.save-status.dirty { color: #8f2a16; font-weight: 700; }
+.save-status.ok { color: #4d6b3a; }
+.save-status.busy { color: #6a2f1c; font-style: italic; }
+
+/* ---------- pin editor dialog ---------- */
+dialog {
+  width: min(560px, 94vw); max-height: 90vh; padding: 0;
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--rust); border-radius: 3px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, .6);
+}
+dialog::backdrop { background: rgba(11, 10, 9, .55); }
+#pinForm, #githubForm { padding: 16px 18px; font: 14px var(--serif); }
+#githubForm h2 { margin: 0 0 8px; font-size: 18px; letter-spacing: .06em; }
+#githubForm label { display: block; margin: 8px 0; font-weight: 700; }
+#githubForm label.check { font-weight: 400; }
+#githubForm input[type=text], #githubForm input[type=password] {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 4px;
+  font: 14px var(--serif); padding: 7px 8px; background: #fbf5e6; border: 1px solid #a88a5e; border-radius: 3px; color: var(--ink);
+}
+.dialog-text { font-size: 13px; line-height: 1.45; margin: 6px 0; }
+.dialog-text a { color: var(--rust); }
+#ghResult.ok { color: #4d6b3a; font-weight: 700; }
+#ghResult.err { color: #8f2a16; font-weight: 700; }
+#pinForm h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: .06em; }
+#pinForm label { display: block; margin: 0 0 10px; font-weight: 700; }
+#pinForm input[type=text], #pinForm textarea {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 4px;
+  font: 14px var(--serif); padding: 7px 8px;
+  background: #fbf5e6; border: 1px solid #a88a5e; border-radius: 3px; color: var(--ink);
+}
+.field-label { font-weight: 700; margin-bottom: 4px; }
+.muted { font-weight: 400; color: #7a664a; }
+#typeGrid { max-height: 38vh; overflow: auto; border: 1px solid #c4ab7f; background: #f7eed8; padding: 4px 8px 8px; margin-bottom: 10px; }
+.type-cat { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--rust); margin: 8px 0 4px; }
+.type-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 5px; }
+#pinForm .type-opt { position: relative; display: flex; font-weight: 400; margin: 0; flex-direction: column; align-items: center; padding: 5px 2px 4px;
+  border: 1px solid transparent; border-radius: 3px; cursor: pointer; font-size: 10.5px; text-align: center; line-height: 1.15; }
+.type-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.type-opt svg { width: 46px; height: 36px; overflow: visible; }
+.type-opt:hover { background: #fff7e3; }
+.type-opt:has(input:checked) { border-color: var(--rust); background: #fff3d6; box-shadow: inset 0 0 0 1px var(--rust); }
+.type-opt .txt-sample { font: italic 700 18px var(--serif); height: 36px; line-height: 36px; }
+.dialog-buttons { display: flex; gap: 8px; align-items: center; }
+.dialog-buttons .spacer { flex: 1; }
+
+@media (max-width: 600px) {
+  .panel { width: auto; right: 12px; }
+  .panel-note { display: none; }
+}
+
+/* tiles are drawn 1px larger (see js/app.js); normal blending so the overlap doesn't brighten */
+.leaflet-container img.leaflet-tile { mix-blend-mode: normal; }

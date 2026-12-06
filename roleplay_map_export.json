@@ -1,60 +1,60 @@
 {
-  "version": "2.0",
+  "version": "3.0",
   "pins": [
     {
       "latlng": {
         "lat": 1347.9328517531728,
         "lng": 839.8689778323475
       },
-      "text": "Yuki Castle"
+      "name": "Yuki Castle",
+      "type": "castle",
+      "text": ""
     },
     {
       "latlng": {
         "lat": 1129.8430833315235,
         "lng": 604.7219090872173
       },
-      "text": "Mito Castle"
+      "name": "Mito Castle",
+      "type": "castle",
+      "text": ""
     },
     {
       "latlng": {
         "lat": 892.2592573973247,
         "lng": 561.2664058821588
       },
-      "text": "Ota Castle"
+      "name": "Ota Castle",
+      "type": "castle",
+      "text": ""
     },
     {
       "latlng": {
         "lat": 1118.8776759807145,
         "lng": 451.61233237406697
       },
-      "text": "Hitachi Kokobun-ji"
+      "name": "Hitachi Kokobun-ji",
+      "type": "temple",
+      "text": ""
     },
     {
       "latlng": {
         "lat": 1038.8708149396252,
         "lng": 522.6844170552375
       },
-      "text": "Mount Tsukuba"
+      "name": "Mount Tsukuba",
+      "type": "sacred-peak",
+      "text": ""
     },
     {
       "latlng": {
         "lat": 921.5003436661492,
         "lng": 669.7021007957162
       },
-      "text": "Kashima Shrine"
+      "name": "Kashima Shrine",
+      "type": "shrine",
+      "text": ""
     }
   ],
-  "colors": {
-    "path174": "#76bfe2",
-    "path175": "#c8cc8c",
-    "path136": "#76bfe2",
-    "path139": "#76bfe2",
-    "path179": "#c8cc8c",
-    "path178": "#c8cc8c",
-    "path180": "#c8cc8c",
-    "path1": "#76bfe2",
-    "path181": "#c8cc8c",
-    "path176": "#c8cc8c",
-    "path177": "#c8cc8c"
-  }
+  "colors": {}
 }

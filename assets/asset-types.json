@@ -1,0 +1,332 @@
+[
+ {
+  "id": "pine-tree",
+  "category": "nature",
+  "vb": [
+   -8,
+   -18,
+   16,
+   22
+  ]
+ },
+ {
+  "id": "pine-cluster",
+  "category": "nature",
+  "vb": [
+   -15,
+   -18,
+   30,
+   23
+  ]
+ },
+ {
+  "id": "leafy-tree",
+  "category": "nature",
+  "vb": [
+   -11,
+   -22,
+   22,
+   25
+  ]
+ },
+ {
+  "id": "bamboo-grove",
+  "category": "nature",
+  "vb": [
+   -11,
+   -29,
+   22,
+   31
+  ]
+ },
+ {
+  "id": "mountain",
+  "category": "nature",
+  "vb": [
+   -24,
+   -18,
+   48,
+   20
+  ]
+ },
+ {
+  "id": "mountain-range",
+  "category": "nature",
+  "vb": [
+   -48,
+   -27,
+   96,
+   29
+  ]
+ },
+ {
+  "id": "sacred-peak",
+  "category": "nature",
+  "vb": [
+   -32,
+   -31,
+   64,
+   34
+  ]
+ },
+ {
+  "id": "hills",
+  "category": "nature",
+  "vb": [
+   -20,
+   -12,
+   40,
+   14
+  ]
+ },
+ {
+  "id": "rice-paddies",
+  "category": "nature",
+  "vb": [
+   -20,
+   -11,
+   42,
+   13
+  ]
+ },
+ {
+  "id": "marsh-reeds",
+  "category": "nature",
+  "vb": [
+   -15,
+   -13,
+   30,
+   15
+  ]
+ },
+ {
+  "id": "ship-junk",
+  "category": "water",
+  "vb": [
+   -42,
+   -48,
+   80,
+   61
+  ]
+ },
+ {
+  "id": "fishing-boat",
+  "category": "water",
+  "vb": [
+   -18,
+   -20,
+   36,
+   25
+  ]
+ },
+ {
+  "id": "wave-crest",
+  "category": "water",
+  "vb": [
+   -16,
+   -12,
+   30,
+   14
+  ]
+ },
+ {
+  "id": "ripple",
+  "category": "water",
+  "vb": [
+   -12,
+   -5,
+   24,
+   8
+  ]
+ },
+ {
+  "id": "castle",
+  "category": "settlements",
+  "vb": [
+   -30,
+   -56,
+   60,
+   60
+  ]
+ },
+ {
+  "id": "hill-fort",
+  "category": "settlements",
+  "vb": [
+   -26,
+   -34,
+   52,
+   37
+  ]
+ },
+ {
+  "id": "town",
+  "category": "settlements",
+  "vb": [
+   -28,
+   -23,
+   56,
+   26
+  ]
+ },
+ {
+  "id": "village",
+  "category": "settlements",
+  "vb": [
+   -22,
+   -22,
+   44,
+   26
+  ]
+ },
+ {
+  "id": "torii-gate",
+  "category": "settlements",
+  "vb": [
+   -13,
+   -22,
+   26,
+   25
+  ]
+ },
+ {
+  "id": "shrine",
+  "category": "settlements",
+  "vb": [
+   -21,
+   -26,
+   42,
+   29
+  ]
+ },
+ {
+  "id": "temple",
+  "category": "settlements",
+  "vb": [
+   -28,
+   -32,
+   56,
+   35
+  ]
+ },
+ {
+  "id": "pagoda",
+  "category": "settlements",
+  "vb": [
+   -12,
+   -50,
+   24,
+   52
+  ]
+ },
+ {
+  "id": "harbor",
+  "category": "settlements",
+  "vb": [
+   -26,
+   -20,
+   56,
+   26
+  ]
+ },
+ {
+  "id": "checkpoint-gate",
+  "category": "settlements",
+  "vb": [
+   -20,
+   -23,
+   40,
+   26
+  ]
+ },
+ {
+  "id": "arched-bridge",
+  "category": "settlements",
+  "vb": [
+   -23,
+   -17,
+   46,
+   21
+  ]
+ },
+ {
+  "id": "stone-lantern",
+  "category": "settlements",
+  "vb": [
+   -7,
+   -19,
+   14,
+   21
+  ]
+ },
+ {
+  "id": "battle-site",
+  "category": "military",
+  "vb": [
+   -14,
+   -14,
+   28,
+   28
+  ]
+ },
+ {
+  "id": "war-camp",
+  "category": "military",
+  "vb": [
+   -20,
+   -24,
+   40,
+   27
+  ]
+ },
+ {
+  "id": "rebel-cave-hideout",
+  "category": "rebels",
+  "vb": [
+   -29,
+   -41,
+   58,
+   44
+  ]
+ },
+ {
+  "id": "rebel-forest-camp",
+  "category": "rebels",
+  "vb": [
+   -26,
+   -27,
+   52,
+   30
+  ]
+ },
+ {
+  "id": "rebel-stockade",
+  "category": "rebels",
+  "vb": [
+   -24,
+   -40,
+   48,
+   43
+  ]
+ },
+ {
+  "id": "uprising-banner",
+  "category": "rebels",
+  "vb": [
+   -14,
+   -38,
+   30,
+   41
+  ]
+ },
+ {
+  "id": "burned-village",
+  "category": "rebels",
+  "vb": [
+   -22,
+   -36,
+   44,
+   39
+  ]
+ }
+]
